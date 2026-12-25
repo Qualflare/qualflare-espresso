@@ -91,3 +91,9 @@ jobs:
       # dependencies compileOnly, so whatever the consumer resolves is what runs --
       # compiling against the floor is how we find out we used something newer.
       - run: ./gradlew :qualflare-espresso:assembleRelease -Pqualflare.monitorVersion=1.4.0 --stacktrace
+
+  component-list:
+    # The same list that a release needs, so that a problem shows here and not on release day.
+    uses: Qualflare/.github/.github/workflows/component-list.yml@0b12a76e8c9d3de9339f2edd3c358d55a85375bc # 2026-12-25
+    with:
+      ecosystem: gradle
