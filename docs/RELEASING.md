@@ -76,7 +76,7 @@ they propagate:
 **Listings**
 
 - [ ] Maven Central artifact page renders the POM, licence and javadoc.
-- [ ] GitHub release notes from `CHANGELOG.md`; repository topics include `espresso`,
+- [ ] The GitHub release notes, taken from `CHANGELOG.md`, read well; repository topics include `espresso`,
       `android-testing`, `test-reporting`.
 - [ ] Add to the Android/Espresso awesome lists that take a reporter. The bar is usage, not
       persistence: do not refile a rejected PR.
@@ -101,3 +101,13 @@ they propagate:
 Each of those is a claim that was accurate the day it was written. Leaving one in place is not a
 stale-docs problem; it is the site telling a visitor the product does not do the thing it now
 does.
+
+## The component list
+
+The release workflow writes a list of the libraries that ship with the version. Nothing is published
+if that fails. Afterwards it puts the list (`*.cdx.json`) on the GitHub release, and creates that
+release from this version's part of `CHANGELOG.md` if there is none yet. So don't run
+`gh release create` by hand; change the notes with `gh release edit vX.Y.Z --notes-file <file>`.
+
+The GitHub release is public as soon as the workflow ends, but the bundle is not. Publish the bundle
+right away. If you drop it instead, delete the GitHub release too.
